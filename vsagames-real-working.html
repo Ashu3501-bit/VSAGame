@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>VSAGames - Real Games</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;margin:0;background:#0f172a;color:#fff;text-align:center}
+header{padding:15px;background:#020617;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:10px}
+.game{background:#1e293b;padding:10px;border-radius:10px}
+button{padding:10px;background:#22c55e;border:none;color:#fff;border-radius:6px}
+iframe{width:100%;height:90vh;border:none}
+</style>
+</head>
+<body>
+
+<header>VSAGames 🎮 Real Working Games</header>
+
+<div id="home">
+<div class="grid">
+
+<div class="game"><h3>2048</h3><button onclick="openGame('https://play2048.co/')">Play</button></div>
+
+<div class="game"><h3>Pacman</h3><button onclick="openGame('https://pacman.live/')">Play</button></div>
+
+<div class="game"><h3>Snake</h3><button onclick="openGame('https://playsnake.org/')">Play</button></div>
+
+<div class="game"><h3>Dino</h3><button onclick="openGame('https://chromedino.com/')">Play</button></div>
+
+<div class="game"><h3>Flappy Bird</h3><button onclick="openGame('https://flappybird.io/')">Play</button></div>
+
+<div class="game"><h3>Slither</h3><button onclick="openGame('https://slither.io/')">Play</button></div>
+
+<div class="game"><h3>Agar.io</h3><button onclick="openGame('https://agar.io/')">Play</button></div>
+
+<div class="game"><h3>Paper.io</h3><button onclick="openGame('https://paper-io.com/')">Play</button></div>
+
+</div>
+</div>
+
+<div id="player" style="display:none">
+<button onclick="goBack()">⬅ Back</button>
+<iframe id="frame"></iframe>
+</div>
+
+<script>
+function openGame(url){
+document.getElementById("home").style.display="none";
+document.getElementById("player").style.display="block";
+document.getElementById("frame").src=url;
+}
+
+function goBack(){
+document.getElementById("player").style.display="none";
+document.getElementById("home").style.display="block";
+document.getElementById("frame").src="";
+}
+</script>
+
+</body>
+</html>
